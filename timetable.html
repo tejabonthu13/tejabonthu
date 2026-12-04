@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Timetable</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: #333;
+        }
+
+        /* Main Heading */
+
+        .header {
+            text-align: center;
+            padding: 12px;
+            color: #17466f;
+            font-size: 28px;
+            font-weight: bold;
+            border-bottom: 2px solid #b5d5ed;
+        }
+
+        /* Filter Section */
+
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 20px;
+            padding: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 280px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            padding: 11px 25px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .search-btn {
+            background-color: #1765a5;
+            color: white;
+            border: none;
+        }
+
+        .reset-btn {
+            background-color: #f5f5f5;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        /* Academic Timetable */
+
+        .academic-heading {
+            text-align: center;
+            padding: 10px;
+            background-color: #dceefa;
+            color: #17466f;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .count {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        /* Table */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 0 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1450px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #cbd8e0;
+            padding: 8px 5px;
+            text-align: center;
+            font-size: 13px;
+            height: 48px;
+        }
+
+        th {
+            background-color: #168fc9;
+            color: white;
+            font-weight: bold;
+            height: 40px;
+        }
+
+        td {
+            background-color: white;
+        }
+
+        tbody tr:nth-child(odd) td {
+            background-color: #f5f9fc;
+        }
+
+        th:first-child,
+        td:first-child {
+            width: 65px;
+            font-weight: bold;
+        }
+
+        /* Period column widths */
+
+        .small {
+            width: 30px;
+        }
+
+        .wide {
+            width: 150px;
+        }
+
+        .class-info {
+            text-align: left;
+            line-height: 1.5;
+            padding-left: 8px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                font-size: 23px;
+            }
+
+            select {
+                width: 100%;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-section {
+                align-items: stretch;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Heading -->
+
+    <div class="header">
+        Faculty Timetable
+    </div>
+
+    <!-- Filter Section -->
+
+    <div class="filter-section">
+
+        <div class="filter-group">
+
+            <label>Academic year</label>
+
+            <select id="year">
+                <option value="2026-2027">2026-2027</option>
+            </select>
+
+        </div>
+
+        <div class="filter-group">
+
+            <label>Semester id</label>
+
+            <select id="semester">
+                <option value="Even Sem">Even Sem</option>
+            </select>
+
+        </div>
+
+        <button class="search-btn" onclick="searchTimetable()">
+            Search
+        </button>
+
+        <button class="reset-btn" onclick="resetTimetable()">
+            Reset
+        </button>
+
+    </div>
+
+    <!-- Academic Timetable Heading -->
+
+    <div class="academic-heading">
+        Academic Timetable
+    </div>
+
+    <p class="count">
+        Showing 1-5 of 5 items.
+    </p>
+
+    <!-- Timetable -->
+
+    <div class="table-container">
+
+        <table>
+
+            <colgroup>
+                <col style="width:65px">
+
+                <col class="small">
+                <col class="small">
+
+                <col class="wide">
+                <col class="wide">
+
+                <col class="small">
+                <col class="small">
+
+                <col class="wide">
+                <col class="wide">
+                <col class="wide">
+                <col class="wide">
+
+                <col span="14" class="small">
+            </colgroup>
+
+            <thead>
+
+                <tr>
+                    <th>Day</th>
+
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                    <th>9</th>
+                    <th>10</th>
+                    <th>11</th>
+                    <th>12</th>
+                    <th>13</th>
+                    <th>14</th>
+                    <th>15</th>
+                    <th>16</th>
+                    <th>17</th>
+                    <th>18</th>
+                    <th>19</th>
+                    <th>20</th>
+                    <th>21</th>
+                    <th>22</th>
+                    <th>23</th>
+                    <th>24</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <!-- Monday -->
+
+                <tr>
+                    <td>Mon</td>
+
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td class="class-info">
+                        26SC1204E-L - S15<br>
+                        MA -RoomNo-C009
+                    </td>
+
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td colspan="14">-</td>
+                </tr>
+
+                <!-- Tuesday -->
+
+                <tr>
+                    <td>Tue</td>
+
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td class="class-info">
+                        26SC1204E-L - S15<br>
+                        MA -RoomNo-C009
+                    </td>
+
+                    <td class="class-info">
+                        26SC1204E-L - S15<br>
+                        MA -RoomNo-C009
+                    </td>
+
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td colspan="14">-</td>
+                </tr>
+
+                <!-- Thursday -->
+
+                <tr>
+                    <td>Thu</td>
+
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td class="class-info">
+                        26SC1204E-P - S15 A<br>
+                        -RoomNo-F607
+                    </td>
+
+                    <td class="class-info">
+                        26SC1204E-P - S15 A<br>
+                        -RoomNo-F607
+                    </td>
+
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td colspan="14">-</td>
+                </tr>
+
+                <!-- Friday -->
+
+                <tr>
+                    <td>Fri</td>
+
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td class="class-info">
+                        26SC1204E-P - S15 A<br>
+                        -RoomNo-F406
+                    </td>
+
+                    <td class="class-info">
+                        26SC1204E-P - S15 A<br>
+                        -RoomNo-F406
+                    </td>
+
+                    <td colspan="14">-</td>
+                </tr>
+
+                <!-- Saturday -->
+
+                <tr>
+                    <td>Sat</td>
+
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td class="class-info">
+                        26SC1204E-P - S15 A<br>
+                        -RoomNo-F107
+                    </td>
+
+                    <td class="class-info">
+                        26SC1204E-P - S15 A<br>
+                        -RoomNo-F107
+                    </td>
+
+                    <td>-</td>
+                    <td>-</td>
+
+                    <td colspan="14">-</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function searchTimetable() {
+
+            let year = document.getElementById("year").value;
+
+            let semester = document.getElementById("semester").value;
+
+            alert(
+                "Academic Year: " + year +
+                "\nSemester: " + semester
+            );
+
+        }
+
+        function resetTimetable() {
+
+            document.getElementById("year").selectedIndex = 0;
+
+            document.getElementById("semester").selectedIndex = 0;
+
+            alert("Filters have been reset.");
+
+        }
+
+    </script>
+
+</body>
+</html>
